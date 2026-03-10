@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日中文 - 逆流而上</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 宣紙背景材質 */
+        body {
+            background-color: #f4ebd0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            font-family: "KaiTi", "BiauKai", "DFKai-SB", serif; /* 預設使用楷體 */
+            color: #2c241b;
+        }
+
+        /* 田字格樣式 */
+        .tianzige {
+            width: 80px;
+            height: 80px;
+            border: 3px solid #9b2c2c;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            color: #1a1510;
+            box-shadow: 2px 3px 6px rgba(0,0,0,0.1);
+            background-color: rgba(255, 255, 255, 0.4);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cline x1='0' y1='40' x2='80' y2='40' stroke='%239b2c2c' stroke-width='1.5' stroke-dasharray='4,4' opacity='0.6'/%3E%3Cline x1='40' y1='0' x2='40' y2='80' stroke='%239b2c2c' stroke-width='1.5' stroke-dasharray='4,4' opacity='0.6'/%3E%3C/svg%3E");
+        }
+
+        /* * 【極度精確的注音排版系統】
+         * 使用 Grid 確保間距固定、聲調絕對在右側、直式排列完美無缺 
+         */
+        .zy-grid {
+            display: grid;
+            grid-template-columns: 24px 16px; /* 左側：注音本體，右側：聲調 */
+            grid-auto-rows: 24px;             /* 每個注音符號固定高度 */
+            align-items: center;
+            justify-items: center;
+            margin-left: 8px;
+            font-family: "Arial", "Helvetica", sans-serif; /* 注音使用黑體較為清晰標準 */
+            font-size: 18px;
+            color: #2c241b;
+        }
+
+        /* 強制平橫的「ㄧ」 */
+        .zy-yi {
+            width: 14px;
+            height: 2px;
+            background-color: currentColor;
+            border-radius: 1px;
+        }
+
+        /* 聲調樣式 */
+        .zy-tone {
+            font-size: 20px;
+            font-weight: bold;
+            justify-self: start;
+            margin-left: -2px; /* 微調聲調與注音的距離 */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-8 px-4 lg:px-12">
+
+    <!-- 頁面頂部標題 -->
+    <header class="w-full max-w-5xl mb-6 text-center lg:text-left">
+        <h1 class="text-3xl font-bold text-stone-800 border-b-2 border-stone-400 pb-2 inline-block">【每日中文】成語典故</h1>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="w-full max-w-5xl flex flex-col lg:flex-row gap-8 items-start">
+        
+        <!-- 左側：Canvas 動畫區 (Flash風格) -->
+        <div class="w-full lg:flex-1 h-[400px] lg:h-[500px] border-4 border-stone-400/70 shadow-xl rounded bg-white/50 relative overflow-hidden">
+            <canvas id="flashCanvas" class="absolute top-0 left-0 w-full h-full"></canvas>
+            <div class="absolute bottom-2 left-2 bg-white/80 px-2 py-1 text-sm rounded shadow border border-stone-300 font-sans">
+                ▶ 正在播放：觀察魚群逆流而上
+            </div>
+        </div>
+
+        <!-- 右側：書法田字格與精確注音排版 -->
+        <div class="w-full lg:w-48 flex flex-row lg:flex-col justify-center items-center gap-6 lg:gap-8 bg-white/30 p-6 rounded border border-stone-300 shadow-sm">
+            
+            <!-- 逆 (nì) -->
+            <div class="flex items-center">
+                <div class="tianzige">逆</div>
+                <div class="zy-grid">
+                    <div style="grid-column: 1; grid-row: 1;">ㄋ</div>
+                    <div style="grid-column: 1; grid-row: 2;" class="zy-yi"></div>
+                    <div style="grid-column: 2; grid-row: 2;" class="zy-tone">ˋ</div>
+                </div>
+            </div>
+
+            <!-- 流 (liú) -->
+            <div class="flex items-center">
+                <div class="tianzige">流</div>
+                <div class="zy-grid">
+                    <div style="grid-column: 1; grid-row: 1;">ㄌ</div>
+                    <div style="grid-column: 1; grid-row: 2;" class="zy-yi"></div>
+                    <div style="grid-column: 1; grid-row: 3;">ㄡ</div>
+                    <div style="grid-column: 2; grid-row: 3;" class="zy-tone">ˊ</div>
+                </div>
+            </div>
+
+            <!-- 而 (ér) -->
+            <div class="flex items-center">
+                <div class="tianzige">而</div>
+                <div class="zy-grid">
+                    <div style="grid-column: 1; grid-row: 1;">ㄦ</div>
+                    <div style="grid-column: 2; grid-row: 1;" class="zy-tone">ˊ</div>
+                </div>
+            </div>
+
+            <!-- 上 (shàng) -->
+            <div class="flex items-center">
+                <div class="tianzige">上</div>
+                <div class="zy-grid">
+                    <div style="grid-column: 1; grid-row: 1;">ㄕ</div>
+                    <div style="grid-column: 1; grid-row: 2;">ㄤ</div>
+                    <div style="grid-column: 2; grid-row: 2;" class="zy-tone">ˋ</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 下方：成語說明文字 -->
+    <section class="w-full max-w-5xl mt-8 bg-white/60 backdrop-blur border border-stone-300 p-6 lg:p-8 rounded shadow-md text-lg lg:text-xl leading-relaxed text-stone-800 tracking-wide">
+        <p class="indent-8">
+            蔣介石年輕時曾在溪邊觀察魚群逆流而上。水流湍急，許多魚被沖回下游，但牠們仍不斷奮力向前，努力游向上游產卵。這個景象讓他深受啟發，體會到唯有不畏困難、<strong class="text-red-800 font-bold">逆流奮進</strong>，才能達到更高的目標，因此常以此勉勵自己與他人要有堅持不懈、勇於向上的精神。
+        </p>
+    </section>
+
+    <!-- Canvas 動畫腳本 -->
+    <script>
+        const canvas = document.getElementById('flashCanvas');
+        const ctx = canvas.getContext('2d');
+        let cw, ch;
+
+        // 自適應 Canvas 尺寸
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            cw = canvas.width = rect.width;
+            ch = canvas.height = rect.height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // 定義動畫實體
+        class Fish {
+            constructor() {
+                this.reset();
+                this.distance = Math.random() * 300; // 初始隨機位置
+            }
+
+            reset() {
+                this.offset = (Math.random() - 0.5) * 80; // 河道內的橫向偏移
+                this.swimSpeed = 0.5 + Math.random() * 0.8; // 向上游的速度
+                this.sweptSpeed = 3 + Math.random() * 3; // 被沖退的速度
+                this.effort = 100 + Math.random() * 350; // 體力：能游多遠才被沖退
+                this.state = 'swim';
+                this.distance = 0; // 距離起點的距離
+                this.wiggleSpeed = 0.015 + Math.random() * 0.01; // 擺尾頻率
+            }
+
+            update(time) {
+                if (this.state === 'swim') {
+                    this.distance += this.swimSpeed;
+                    if (this.distance > this.effort) {
+                        this.state = 'swept'; // 體力耗盡，被水沖走
+                    }
+                } else {
+                    this.distance -= this.sweptSpeed;
+                    if (this.distance < 0) {
+                        this.reset(); // 回到下游重新開始
+                    }
+                }
+            }
+
+            draw(ctx, time, startPos, endPos) {
+                // 計算河流方向向量
+                let dx = endPos.x - startPos.x;
+                let dy = endPos.y - startPos.y;
+                let length = Math.hypot(dx, dy);
+                let dirX = dx / length;
+                let dirY = dy / length;
+                
+                // 垂直於河流的向量，用於錯開魚群位置
+                let perpX = -dirY;
+                let perpY = dirX;
+
+                // 魚的當前座標
+                let x = startPos.x + dirX * this.distance + perpX * this.offset;
+                let y = startPos.y + dirY * this.distance + perpY * this.offset;
+
+                let angle = Math.atan2(dirY, dirX);
+
+                ctx.save();
+                ctx.translate(x, y);
+                
+                if (this.state === 'swept') {
+                    // 被沖退時翻滾
+                    angle += Math.PI + time * 0.005;
+                }
+                ctx.rotate(angle);
+
+                // 畫魚 (Flash 動畫風格：簡單色塊)
+                ctx.fillStyle = '#e76f51'; // 橘紅色
+
+                // 擺動的尾巴
+                let wiggle = (this.state === 'swim') ? Math.sin(time * this.wiggleSpeed) * 0.5 : 0;
+                ctx.beginPath();
+                ctx.moveTo(-5, 0);
+                let tailX = -20;
+                let tailY = Math.sin(wiggle) * 12;
+                ctx.lineTo(tailX, -8 + tailY);
+                ctx.lineTo(tailX, 8 + tailY);
+                ctx.fill();
+
+                // 魚身
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 14, 7, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // 魚眼
+                ctx.fillStyle = '#000';
+                ctx.beginPath();
+                ctx.arc(8, -2, 1.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+
+        class WaterRipple {
+            constructor() {
+                this.reset();
+                this.distance = Math.random() * 800;
+            }
+            reset() {
+                this.offset = (Math.random() - 0.5) * 120;
+                this.speed = 2 + Math.random() * 3;
+                this.length = 15 + Math.random() * 30;
+                this.distance = 800; // 從上游往下沖
+            }
+            update() {
+                this.distance -= this.speed;
+                if (this.distance < 0) this.reset();
+            }
+            draw(ctx, startPos, endPos) {
+                let dx = endPos.x - startPos.x;
+                let dy = endPos.y - startPos.y;
+                let length = Math.hypot(dx, dy);
+                let dirX = dx / length;
+                let dirY = dy / length;
+                let perpX = -dirY;
+                let perpY = dirX;
+
+                let x = startPos.x + dirX * this.distance + perpX * this.offset;
+                let y = startPos.y + dirY * this.distance + perpY * this.offset;
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(Math.atan2(dirY, dirX));
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(this.length, 0);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // 初始化物件
+        const fishArray = Array.from({ length: 12 }, () => new Fish());
+        const ripples = Array.from({ length: 30 }, () => new WaterRipple());
+
+        // 繪製背景與場景
+        function drawScenery(ctx) {
+            // 背景天空與遠山
+            let grad = ctx.createLinearGradient(0, 0, 0, ch);
+            grad.addColorStop(0, '#e0f2fe'); // 淺藍天
+            grad.addColorStop(1, '#bae6fd');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, cw, ch);
+
+            // 遠處山脈 (平滑曲線)
+            ctx.fillStyle = '#94a3b8';
+            ctx.beginPath();
+            ctx.moveTo(0, ch * 0.4);
+            ctx.quadraticCurveTo(cw * 0.3, ch * 0.1, cw * 0.6, ch * 0.5);
+            ctx.quadraticCurveTo(cw * 0.8, ch * 0.3, cw, ch * 0.4);
+            ctx.lineTo(cw, ch);
+            ctx.lineTo(0, ch);
+            ctx.fill();
+
+            // 對岸草地
+            ctx.fillStyle = '#84cc16';
+            ctx.beginPath();
+            ctx.moveTo(0, ch * 0.3);
+            ctx.lineTo(cw * 0.7, 0);
+            ctx.lineTo(0, 0);
+            ctx.fill();
+
+            // 河流 (從右上流向左下)
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.moveTo(cw * 0.7, 0);
+            ctx.lineTo(cw, 0);
+            ctx.lineTo(cw, ch * 0.4);
+            ctx.lineTo(0, ch);
+            ctx.lineTo(0, ch * 0.3);
+            ctx.fill();
+
+            // 近處岸邊 (蔣介石站立處)
+            ctx.fillStyle = '#65a30d';
+            ctx.beginPath();
+            ctx.moveTo(cw, ch * 0.4);
+            ctx.lineTo(cw, ch);
+            ctx.lineTo(cw * 0.3, ch);
+            ctx.fill();
+        }
+
+        // 繪製青年蔣介石
+        function drawChiang(ctx, time) {
+            ctx.save();
+            // 定位在右下角岸邊
+            let cx = cw * 0.85;
+            let cy = ch * 0.85;
+            ctx.translate(cx, cy);
+
+            // 身體 (穿著傳統長袍或中山裝，背向/側面看著河流)
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            ctx.moveTo(-15, -20);
+            ctx.quadraticCurveTo(-30, 20, -35, 80);
+            ctx.lineTo(35, 80);
+            ctx.quadraticCurveTo(30, 20, 15, -20);
+            ctx.closePath();
+            ctx.fill();
+
+            // 白色衣領
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(-12, -24, 24, 6);
+
+            // 頭部點頭動畫設定 (緩慢且堅定的點頭)
+            let nod = Math.sin(time * 0.0015) * 0.12 - 0.05; 
+            
+            // 脖子節點旋轉
+            ctx.translate(0, -20);
+            ctx.rotate(nod);
+
+            // 臉部 (朝向左側看河流)
+            ctx.fillStyle = '#fed7aa';
+            ctx.beginPath();
+            ctx.arc(-5, -18, 16, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 頭髮 (青年時期俐落短髮)
+            ctx.fillStyle = '#111';
+            ctx.beginPath();
+            ctx.arc(-4, -22, 16, Math.PI * 0.8, Math.PI * 2.2);
+            ctx.fill();
+
+            // 眼睛
+            ctx.fillStyle = '#000';
+            ctx.beginPath();
+            ctx.arc(-16, -20, 2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 觀察專注的神情：眉毛
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-20, -24);
+            ctx.lineTo(-12, -22);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // 遊戲主迴圈
+        function gameLoop(time) {
+            ctx.clearRect(0, 0, cw, ch);
+            
+            // 繪製靜態背景
+            drawScenery(ctx);
+
+            // 定義河流的流向 (供水流和魚使用)
+            // 河流從右上 (endPos) 流向 左下 (startPos)
+            // 魚向上游則是從 startPos 到 endPos
+            const startPos = { x: cw * 0.1, y: ch * 0.85 };
+            const endPos = { x: cw * 0.85, y: ch * 0.15 };
+
+            // 更新並繪製水波紋
+            ripples.forEach(r => {
+                r.update();
+                r.draw(ctx, startPos, endPos);
+            });
+
+            // 更新並繪製魚群
+            fishArray.forEach(f => {
+                f.update(time);
+                f.draw(ctx, time, startPos, endPos);
+            });
+
+            // 繪製人物 (圖層疊在最上面)
+            drawChiang(ctx, time);
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // 啟動動畫
+        requestAnimationFrame(gameLoop);
+    </script>
+</body>
+</html>
